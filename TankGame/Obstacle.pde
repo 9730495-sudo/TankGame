@@ -1,6 +1,6 @@
 class Obstacle {
   int x, y, w, h, speed, health;
-  //PImage ob1;
+  PImage obst1;
 
   //Contstructor
   Obstacle(int x, int y) {
@@ -10,13 +10,13 @@ class Obstacle {
     h = 100;
     speed= 3;
     health = 75;
+    obst1 = loadImage("object.png");
 
   }
 
   void display() {
-    rectMode (CENTER);
-    fill(127);
-    rect(x,y,w,h);
+    imageMode(CENTER);
+    image(obst1,x,y);
     
   }
 

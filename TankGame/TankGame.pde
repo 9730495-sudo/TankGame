@@ -2,6 +2,8 @@
 PImage bg;
 Tank tank1;
 ArrayList<Obstacle> obstacles = new ArrayList<Obstacle>();
+ArrayList<Projectile> projectile = new ArrayList<Projectile>();
+int score;
 
 void setup() {
   size(500, 500);
@@ -9,20 +11,44 @@ void setup() {
   tank1 = new Tank();
   obstacles.add(new Obstacle(250, 250));
   obstacles.add(new Obstacle(100, 100));
+  obstacles.add(new Obstacle(200, 200));
+  score = 0;
 }
 
 void draw() {
   background(127);
   imageMode(CORNER);
   image(bg, 0, 0);
-
+  // Add timer to distribute
+  //obstacles.add(new Obsacle(250,250));
+  
+  
+//dsiplaying obstacles
   for (int i = 0; i < obstacles.size(); i++) {
-    Obstacle obs = obstacles.get(i);
-    obs.display();
-    obs.move();
+    Obstacle o = obstacles.get(i);
+    o.display();
+    o.move();
+  }
+    
+   //dsiplaying projectiles
+  for (int i = 0; i < projectile.size(); i++) {
+    Projectile p = projectile.get(i);
+    p.display();
+    p.move();
   }
 
   tank1.display();
+  scorePanel();
+}
+
+void scorePanel() {
+  fill(127, 127);
+  rectMode(CENTER);
+  rect(width/2, 40, width, 35);
+  fill(255);
+  textSize(30);
+  textAlign(CENTER);
+  text("Score:" + score, width/2, 50);
 }
 
 void keyPressed () {
@@ -35,4 +61,8 @@ void keyPressed () {
   } else if (key == 'a') {
     tank1.move ('a');
   }
+}
+
+void mousePressed() {
+  projectile.add(new Projectile(tank1.x,tank1.y));
 }
