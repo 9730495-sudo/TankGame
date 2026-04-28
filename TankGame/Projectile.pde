@@ -1,7 +1,6 @@
 class Projectile {
   int x, y, w, h, speed;
 
-
   //Contstructor
   Projectile(int x, int y) {
     this.x = x;
@@ -19,4 +18,7 @@ class Projectile {
   void move() {
     y=y-speed;
   }
+  boolean reachedEdge() {
+      return x >= width+150 || x <= -150 || y > height + 150 || y < -150;
+    }
 }

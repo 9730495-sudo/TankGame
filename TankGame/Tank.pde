@@ -11,10 +11,10 @@ class Tank {
     h =  100;
     speed=3;
     health = 100;
-    t1 = loadImage("tank1.png");
-    t2 = loadImage("tank2.png");
-    t3 = loadImage("tank3.png");
-    t4 = loadImage("tank4.png");
+    t1 = loadImage("greytank4.png");
+    t2 = loadImage("greytank2.png");
+    t3 = loadImage("greytank1.png");
+    t4 = loadImage("greytank3.png");
     idir = 'w';
   }
 
