@@ -51,6 +51,14 @@ void move() {
     break;
   }
 }
+boolean intersect(Projectile p) {
+    float distance = dist (x, y, p.x, p.y);
+    if (distance < 100) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
     boolean reachedEdge() {
       return x >= width+150 || x <= -150 || y > height + 150 || y < -150;
